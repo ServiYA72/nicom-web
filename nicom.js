@@ -32,6 +32,8 @@ function paresEspec(e){
   return p.slice(0,14)}
 function limpio(n){
   n=String(n==null?'':n).replace(/\s*\[[^\]]*\]\s*/g,' ').replace(/\s+/g,' ').trim();
+  /* Quita marcas duplicadas al inicio o seguidas (ej. "Asus Asus" -> "Asus", "Epson Epson" -> "Epson") */
+  n=n.replace(/\b([A-Za-z0-9]{2,})\s+\1\b/gi,'$1');
   var L=n.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'');
   if(!L||L.replace(/[^A-ZÁÉÍÓÚÑ]/g,'').length/L.length<0.7)return n;
   return n.split(' ').map(function(w,i){
@@ -66,6 +68,7 @@ function pctDe(d,r){return r>0?Math.round((1-d/r)*100):0}
 function esMetodoBs(m){return /m[oó]vil|transfer/i.test(m||'')}
 function textoBs(n,modo,r){
   var d=Number(n);
+  if(modo==='kitbs')return T.bcv?('≈ '+bs(bsRef(d))+' a tasa BCV ('+bs(T.bcv)+') · sin IVA'):'Precio en dólares, sin IVA';
   if(modo==='ant')return (T.bcv||T.fail)?'<s>'+usd(T.bcv?refDe(d):d)+'</s>':'';
   if(modo==='ref')return T.bcv?usd(r!=null?r:refDe(d)):(T.fail?usd(d):'');
   if(!T.bcv||!T.bin)return '';
@@ -103,7 +106,7 @@ function cardHtml(p){
   var anterior=(p.bajo_de_precio&&p.precio_anterior_usd)?'<span data-modo="ant" data-bs="'+Number(p.precio_anterior_usd)+'"></span>':'';
   var btn=sin?'<a class="btn btn-verde" target="_blank" rel="noopener" href="'+esc(waUrl('Hola Nicom System, quiero consultar disponibilidad de: '+p.nombre.slice(0,120)))+'">Consultar disponibilidad</a>'
             :'<button class="btn btn-azul" data-add="'+esc(p.id)+'">Agregar al pedido</button>';
-  return '<article class="card"><button class="card-img" data-open="'+esc(p.id)+'" aria-label="Ver detalle de '+esc(limpio(p.nombre))+'">'+(img?'<img src="'+esc(img)+'" alt="'+esc(limpio(p.nombre))+'" loading="lazy" onerror="this.outerHTML=PH">':PH)+tag+'</button>'
+  return '<article class="card"><button class="card-img" data-open="'+esc(p.id)+'" aria-label="Ver detalle de '+esc(limpio(p.nombre))+'">'+(img?'<img src="'+esc(img)+'" alt="'+esc(limpio(p.nombre))+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=PH">':PH)+tag+'</button>'
    +'<div class="card-b"><span class="cat">'+esc(p.categoria||'')+'</span><h3 data-open="'+esc(p.id)+'">'+esc(limpio(p.nombre))+'</h3>'
    +'<div class="price"><span data-modo="ref" data-bs="'+Number(p.precio_efectivo_usd)+'"></span>'+anterior+'</div><div class="iva">+ IVA · $ ref a tasa BCV</div><div class="iva" data-modo="card" data-bs="'+Number(p.precio_efectivo_usd)+'"></div>'+btn+'</div></article>';
 }
@@ -113,7 +116,7 @@ var V={i:0,d:[]};
 function pintarV(){
   var p=V.d[V.i];if(!p)return;
   var im=okUrl(p.imagen_url);
-  $('#vitImg').innerHTML=im?'<img src="'+esc(im)+'" alt="'+esc(limpio(p.nombre))+'">':PH;
+  $('#vitImg').innerHTML=im?'<img src="'+esc(im)+'" alt="'+esc(limpio(p.nombre))+'" referrerpolicy="no-referrer" onerror="this.outerHTML=PH">':PH;
   $('#vitImg').setAttribute('data-open',p.id);
   $('#vitCat').textContent=p.categoria||'';
   $('#vitN').textContent=(V.i+1)+' de '+V.d.length;
@@ -155,7 +158,7 @@ function cargarConteos(){
   if(!$('#n0'))return;
   CONTEO.forEach(function(c,i){
     api('vista_catalogo_publico?select=id&tenant_slug=eq.'+CFG.slug+'&stock=gt.0&categoria=eq.'+encodeURIComponent(c)+'&limit=1',{Prefer:'count=exact'})
-    .then(function(r){var cr=r.headers.get('content-range'),n=cr&&cr.split('/')[1];if(n&&n!=='*'){$('#n'+i).textContent=Number(n).toLocaleString('es-VE')+' productos'}})
+    .then(function(r){var cr=r.headers.get('content-range'),n=cr&&cr.split('/')[1];if(n&&n!=='*'){var nm=Number(n);$('#n'+i).textContent=nm.toLocaleString('es-VE')+(nm===1?' producto':' productos')}})
     .catch(function(){});
   });
 }
@@ -172,7 +175,8 @@ function cargarDestacados(){
 }
 
 /* ===== Tienda ===== */
-var S={cat:'',q:'',off:0,total:null,busy:false};
+var S={cat:'',q:'',orden:'dest',off:0,total:null,busy:false};
+var ORDEN_TIENDA={dest:'tiene_fotos.desc,nombre.asc',p_asc:'precio_efectivo_usd.asc,nombre.asc',p_desc:'precio_efectivo_usd.desc,nombre.asc',az:'nombre.asc'};
 function armarFiltro(){
   var f='tenant_slug=eq.'+CFG.slug+'&stock=gt.0';
   if(S.cat)f+='&categoria=eq.'+encodeURIComponent(S.cat);
@@ -187,7 +191,8 @@ function falloTienda(){
 function cargarTienda(reset){
   if(S.busy)return;S.busy=true;
   if(reset){S.off=0;S.total=null;$('#gridTienda').innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';$('#btnMas').hidden=true}
-  api('vista_catalogo_publico?select='+LIST+'&'+armarFiltro()+'&order=tiene_fotos.desc,nombre.asc&limit='+CFG.pagina+'&offset='+S.off,{Prefer:'count=exact'})
+  var ord=ORDEN_TIENDA[S.orden]||ORDEN_TIENDA.dest;
+  api('vista_catalogo_publico?select='+LIST+'&'+armarFiltro()+'&order='+ord+'&limit='+CFG.pagina+'&offset='+S.off,{Prefer:'count=exact'})
   .then(function(r){if(!r.ok)throw 0;var cr=r.headers.get('content-range');if(cr&&cr.indexOf('/')>-1){var t=parseInt(cr.split('/')[1],10);if(!isNaN(t))S.total=t}return r.json()})
   .then(function(d){
     guardar(d);
@@ -218,6 +223,7 @@ function buscar(t){
 if($('#gridTienda')){
   $('#chips').addEventListener('click',function(e){var b=e.target.closest('[data-chip]');if(b)filtrarCat(b.getAttribute('data-chip'))});
   $('#selCat').onchange=function(){if(this.value)filtrarCat(this.value)};
+  if($('#selOrden'))$('#selOrden').onchange=function(){S.orden=this.value||'dest';cargarTienda(true)};
   $('#formBuscar').onsubmit=function(e){e.preventDefault();buscar($('#q').value)};
   $('#btnMas').onclick=function(){cargarTienda(false)};
 }
@@ -245,23 +251,35 @@ function abrirProducto(id){
   api('vista_catalogo_publico?select=*&tenant_slug=eq.'+CFG.slug+'&id=eq.'+encodeURIComponent(id)+'&limit=1').then(function(r){return r.json()}).then(function(rows){
     if(!rows.length){b.innerHTML='<button class="x" data-close aria-label="Cerrar">×</button><p>Este producto ya no está disponible.</p>';return}
     var q=rows[0];guardar([q]);
-    var fotos=(Array.isArray(q.fotos_todas)?q.fotos_todas:[]).map(okUrl).filter(Boolean);
-    if(!fotos.length&&okUrl(q.imagen_url))fotos=[okUrl(q.imagen_url)];
+    /* Prioriza imagen_url (la que ya carga en el listado) y agrega el resto sin repetir, con respaldo si alguna falla */
+    var rawFotos=[];
+    if(okUrl(q.imagen_url))rawFotos.push(okUrl(q.imagen_url));
+    if(Array.isArray(q.fotos_todas))q.fotos_todas.forEach(function(u){var x=okUrl(u);if(x&&rawFotos.indexOf(x)<0)rawFotos.push(x)});
+    var fotos=rawFotos;
     var pares=paresEspec(q.especificaciones),sp='';
     if(pares.length)sp='<h3 class="spec-t">Características</h3><div class="spec">'+pares.map(function(x){return'<div><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>'}).join('')+'</div>';
     var sin=!(q.stock>0);
     b.innerHTML='<button class="x" data-close aria-label="Cerrar">×</button><h2>'+esc(limpio(q.nombre))+'</h2>'
-     +'<div class="big" id="big">'+(fotos[0]?'<img src="'+esc(fotos[0])+'" alt="'+esc(limpio(q.nombre))+'">':PH)+'</div>'
-     +(fotos.length>1?'<div class="gal">'+fotos.map(function(f){return'<img src="'+esc(f)+'" alt="" loading="lazy" data-foto="'+esc(f)+'">'}).join('')+'</div>':'')
+     +'<div class="big" id="big">'+(fotos[0]?'<img id="bigImg" src="'+esc(fotos[0])+'" alt="'+esc(limpio(q.nombre))+'" referrerpolicy="no-referrer">':PH)+'</div>'
+     +(fotos.length>1?'<div class="gal">'+fotos.map(function(f){return'<img src="'+esc(f)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-foto="'+esc(f)+'" onerror="this.remove()">'}).join('')+'</div>':'')
      +'<div class="price" style="margin-top:14px"><span data-modo="ref" data-bs="'+Number(q.precio_efectivo_usd)+'"></span></div><div class="iva">+ IVA · $ ref a tasa BCV'+(q.sku?' · Ref: '+esc(q.sku):'')+'</div><div class="iva" data-modo="full" data-bs="'+Number(q.precio_efectivo_usd)+'"></div>'
      +(q.descripcion?'<div class="desc">'+esc(String(q.descripcion).slice(0,900))+'</div>':'')+sp
      +(sin?'<a class="btn btn-verde" style="width:100%;margin-top:16px" target="_blank" rel="noopener" href="'+esc(waUrl('Hola Nicom System, quiero consultar disponibilidad de: '+q.nombre.slice(0,120)))+'">Consultar disponibilidad</a>'
           :'<button class="btn btn-azul" style="width:100%;margin-top:16px" data-add="'+esc(q.id)+'" data-cerrar>Agregar al pedido</button>');
+    var bigImg=$('#bigImg');
+    if(bigImg){
+      var fIdx=0;
+      bigImg.onerror=function(){
+        fIdx++;
+        if(fIdx<fotos.length)this.src=fotos[fIdx];
+        else this.outerHTML=PH;
+      };
+    }
     var url=location.pathname+'?producto='+encodeURIComponent(id);try{history.replaceState(null,'',url)}catch(_){}
   }).catch(function(){b.innerHTML='<button class="x" data-close aria-label="Cerrar">×</button><p>No pudimos cargar el detalle. Escríbenos por WhatsApp y te ayudamos.</p>'});
 }
 document.addEventListener('click',function(e){
-  var f=e.target.closest('[data-foto]');if(f){$('#big').innerHTML='<img src="'+f.getAttribute('data-foto')+'" alt="">'}
+  var f=e.target.closest('[data-foto]');if(f){$('#big').innerHTML='<img src="'+esc(f.getAttribute('data-foto'))+'" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML=PH">'}
   if(e.target.closest('[data-close]')){var d=e.target.closest('dialog');if(d)d.close()}
   if(e.target.closest('[data-cerrar]'))$('#dlgProd').close();
 });

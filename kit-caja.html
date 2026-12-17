@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500..800&family=Public+Sans:wght@400;500;600&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://nicomsystem.com/"},{"@type":"ListItem","position":2,"name":"Kit Caja Nicom Punto","item":"https://nicomsystem.com/kit-caja.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Kit Caja Nicom Punto","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Kit Caja Nicom Punto Económico","description":"Tablet Samsung Galaxy Tab A11, impresora térmica de 80 mm, lector de códigos de barras 1D/2D y Nicom Punto.","brand":{"@type":"Brand","name":"Nicom System"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Kit Caja Nicom Punto Básico","description":"Tablet Redmi Pad 2 de 11 pulgadas, impresora térmica de 80 mm, lector de códigos de barras 1D/2D y Nicom Punto.","brand":{"@type":"Brand","name":"Nicom System"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Kit Caja Nicom Punto con Gaveta","description":"Tablet Redmi Pad 2, impresora térmica de 80 mm, lector de códigos de barras, gaveta de dinero y Nicom Punto.","brand":{"@type":"Brand","name":"Nicom System"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Kit Caja Nicom Punto Completo","description":"Tablet Redmi Pad 2, impresora térmica de 80 mm, lector láser con base de mostrador, gaveta de dinero y Nicom Punto.","brand":{"@type":"Brand","name":"Nicom System"}}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué incluye el kit caja?","acceptedAnswer":{"@type":"Answer","text":"Una tablet, una impresora térmica de 80 mm, un lector de códigos de barras y el software Nicom Punto con 15 días gratis. Las versiones Con gaveta y Completo agregan una gaveta de dinero."}},{"@type":"Question","name":"¿El kit reemplaza la máquina fiscal?","acceptedAnswer":{"@type":"Answer","text":"No. Nicom Punto es tu caja y tu control interno, y no reemplaza tu medio de facturación."}},{"@type":"Question","name":"¿Qué pasa si se va el internet?","acceptedAnswer":{"@type":"Answer","text":"Puedes seguir cobrando: las ventas se guardan en el equipo y se envían cuando vuelve la conexión."}},{"@type":"Question","name":"¿Cómo pago el kit?","acceptedAnswer":{"@type":"Answer","text":"Con pago móvil, transferencia nacional, Zelle o Binance. Te confirmamos el monto exacto en Bs. a la tasa BCV del día antes de que pagues."}}]}</script>
-<link rel="stylesheet" href="estilos.css?v=8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué incluye el kit caja?","acceptedAnswer":{"@type":"Answer","text":"Una tablet, una impresora térmica de 80 mm, un lector de códigos de barras y el software Nicom Punto con 15 días gratis. Las versiones Con gaveta y Completo agregan una gaveta de dinero."}},{"@type":"Question","name":"¿Puedo facturar con Facturación Digital o impresora fiscal física?","acceptedAnswer":{"@type":"Answer","text":"Sí. Con el plan Pro Fiscal puedes usar Facturación Digital (ABC Digital o The Factory HKA) directo desde la tablet o celular, y si necesitas usar impresora fiscal física, armamos tu kit con mini-PC Windows y UPS."}},{"@type":"Question","name":"¿Qué pasa si se va el internet?","acceptedAnswer":{"@type":"Answer","text":"Puedes seguir cobrando: las ventas se guardan en el equipo y se envían cuando vuelve la conexión."}},{"@type":"Question","name":"¿Cómo pago el kit?","acceptedAnswer":{"@type":"Answer","text":"Con pago móvil, transferencia nacional, Zelle o Binance. Te confirmamos el monto exacto en Bs. a la tasa BCV del día antes de que pagues."}}]}</script>
+<link rel="stylesheet" href="estilos.css?v=9">
 <style>
 .kits{display:grid;gap:18px;grid-template-columns:1fr}
 .kit{background:#fff;border:1px solid var(--linea);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
@@ -103,7 +103,7 @@
             <li>Entrega en Caracas</li>
           </ul>
           <p class="precio kit-precio" data-kp>$396.99</p>
-          <p class="mini2 kit-bs" data-kbs>Precio en dólares, sin IVA</p>
+          <p class="mini2 kit-bs" data-kbs data-bs="396.99" data-modo="kitbs">Precio en dólares, sin IVA</p>
           <a class="btn btn-verde" data-wa="Hola Nicom System, quiero el Kit Caja Nicom Punto Económico. ¿Está disponible?" href="#" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Cotizar este kit</a>
         </div>
       </article>
@@ -119,7 +119,7 @@
             <li>Entrega en Caracas</li>
           </ul>
           <p class="precio kit-precio" data-kp>$495.99</p>
-          <p class="mini2 kit-bs" data-kbs>Precio en dólares, sin IVA</p>
+          <p class="mini2 kit-bs" data-kbs data-bs="495.99" data-modo="kitbs">Precio en dólares, sin IVA</p>
           <a class="btn btn-verde" data-wa="Hola Nicom System, quiero el Kit Caja Nicom Punto Básico. ¿Está disponible?" href="#" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Cotizar este kit</a>
         </div>
       </article>
@@ -135,7 +135,7 @@
             <li>Entrega en Caracas</li>
           </ul>
           <p class="precio kit-precio" data-kp>$542.99</p>
-          <p class="mini2 kit-bs" data-kbs>Precio en dólares, sin IVA</p>
+          <p class="mini2 kit-bs" data-kbs data-bs="542.99" data-modo="kitbs">Precio en dólares, sin IVA</p>
           <a class="btn btn-verde" data-wa="Hola Nicom System, quiero el Kit Caja Nicom Punto con Gaveta. ¿Está disponible?" href="#" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Cotizar este kit</a>
         </div>
       </article>
@@ -151,7 +151,7 @@
             <li>Entrega en Caracas</li>
           </ul>
           <p class="precio kit-precio" data-kp>$580.99</p>
-          <p class="mini2 kit-bs" data-kbs>Precio en dólares, sin IVA</p>
+          <p class="mini2 kit-bs" data-kbs data-bs="580.99" data-modo="kitbs">Precio en dólares, sin IVA</p>
           <a class="btn btn-verde" data-wa="Hola Nicom System, quiero el Kit Caja Nicom Punto Completo. ¿Está disponible?" href="#" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Cotizar este kit</a>
         </div>
       </article>
@@ -166,12 +166,12 @@
     <div class="sec-head"><h2>Todos los kits incluyen Nicom Punto</h2><p>Tu caja, tu inventario y tu ganancia real, hechos para el comercio venezolano.</p></div>
     <div class="punto-g">
       <ul class="lista">
-        <li>Cobra con pago móvil, punto, efectivo y fiado, con el vuelto calculado</li>
-        <li>La tasa BCV o Binance se actualiza sola</li>
+        <li>Cobra con Pago Móvil, punto, BiopagoBDV, Cashea, efectivo, Zelle o Binance</li>
+        <li>La tasa BCV o Binance se actualiza sola y calcula el vuelto en Bs o $</li>
         <li>Si se va el internet, sigues cobrando: las ventas se envían al volver la conexión</li>
-        <li>Inventario por caja, unidad, kilo o litro, y etiquetas con código de barras</li>
-        <li>Compras a proveedores, gastos y la ganancia real del día en una pantalla</li>
-        <li>Respaldo en Excel: tus datos son tuyos</li>
+        <li>Notas de Entrega y Despacho parciales (sin precios para el motorizado)</li>
+        <li>Compatible con Facturación Digital (ABC o HKA) o impresora fiscal en PC + UPS</li>
+        <li>Compras a proveedores, gastos, ganancia real del día y respaldo completo en Excel</li>
       </ul>
       <div class="punto-img" style="position:relative;max-width:420px;margin:0 auto"><img src="img/nicom-punto-ganancia.webp" data-grande="img/nicom-punto-ganancia.webp" width="720" height="973" loading="lazy" alt="Pantalla Hoy de Nicom Punto: vendido, ganancia, ventas y productos que se agotan"><span class="kit-zoom">Toca para ampliar</span></div>
     </div>
@@ -197,7 +197,7 @@
     <div class="sec-head"><h2>Preguntas frecuentes</h2></div>
     <div class="faqs">
       <details class="faq"><summary>¿Qué incluye el kit caja?</summary><p>Una tablet, una impresora térmica de 80 mm para tus tickets, un lector de códigos de barras y el software Nicom Punto con 15 días gratis. Las versiones Con gaveta y Completo agregan una gaveta de dinero.</p></details>
-      <details class="faq"><summary>¿El kit reemplaza la máquina fiscal?</summary><p>No. Nicom Punto es tu caja y tu control interno, y no reemplaza tu medio de facturación. Si necesitas una máquina fiscal, también te asesoramos.</p></details>
+      <details class="faq"><summary>¿Puedo emitir facturas fiscales SENIAT con este kit?</summary><p>Sí. Con el plan Pro Fiscal puedes emitir <strong>Facturación Digital</strong> (compatible con ABC Digital Printing y The Factory HKA) directo desde la tablet. Si deseas usar una <strong>impresora fiscal física</strong> (Bematech o HKA), también armamos el kit con mini-PC Windows y UPS.</p></details>
       <details class="faq"><summary>¿Qué pasa si se va el internet?</summary><p>Puedes seguir cobrando: las ventas se guardan en el equipo y se envían cuando vuelve la conexión.</p></details>
       <details class="faq"><summary>¿Puedo cambiar la tablet, la impresora o el lector?</summary><p>Sí. Escríbenos por WhatsApp y armamos el kit con lo que necesita tu negocio.</p></details>
       <details class="faq"><summary>¿Cómo pago el kit?</summary><p>Con pago móvil, transferencia nacional, Zelle o Binance. Te confirmamos disponibilidad y el monto exacto en Bs. a la tasa BCV del día antes de que pagues.</p></details>
@@ -269,7 +269,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="nicom.js?v=10" defer></script>
+<script src="nicom.js?v=11" defer></script>
 <script>
 (function(){
   var lb=document.createElement('div');lb.className='lbx';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Imagen ampliada');
@@ -289,15 +289,25 @@
 
 <script>
 (function(){
+  var normK=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()};
   var URL='https://tkhzuopapvclmcgxyood.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRraHp1b3BhcHZjbG1jZ3h5b29kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyMDAzNTIsImV4cCI6MjEwMzc3NjM1Mn0.26o1jnPJzcokhweNiMpOB5A3rsUE3ZjxVV9YucD9ByU',SLUG='nicom';
-  fetch(URL+'/rest/v1/vista_catalogo_publico?select=nombre,precio_efectivo_usd,precio_bs,stock&tenant_slug=eq.'+SLUG+'&nombre=ilike.Kit%20Caja%20Nicom%20Punto*',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
+  fetch(URL+'/rest/v1/vista_catalogo_publico?select=nombre,precio_efectivo_usd,stock&tenant_slug=eq.'+SLUG+'&nombre=ilike.Kit%20Caja%20Nicom%20Punto*',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
   .then(function(r){return r.json()}).then(function(rows){
     if(!Array.isArray(rows))return;
+    var kits=document.querySelectorAll('.kit[data-kit]');
     rows.forEach(function(p){
-      var el=document.querySelector('.kit[data-kit="'+p.nombre+'"]'); if(!el)return;
-      var pr=Number(p.precio_efectivo_usd); if(pr>0)el.querySelector('[data-kp]').textContent='$'+pr.toFixed(2);
-      var bs=Number(p.precio_bs); if(bs>0)el.querySelector('[data-kbs]').textContent='≈ '+bs.toLocaleString('es-VE',{maximumFractionDigits:2})+' Bs. a la tasa BCV · sin IVA';
+      var pn=normK(p.nombre);
+      var el=null;
+      kits.forEach(function(k){if(normK(k.getAttribute('data-kit'))===pn)el=k});
+      if(!el)return;
+      var pr=Number(p.precio_efectivo_usd);
+      if(pr>0){
+        el.querySelector('[data-kp]').textContent='$'+pr.toFixed(2);
+        var bsEl=el.querySelector('[data-kbs]');
+        if(bsEl){bsEl.setAttribute('data-bs',pr.toFixed(2));bsEl.removeAttribute('data-ok')}
+      }
     });
+    if(typeof pintarBs==='function')pintarBs();
   }).catch(function(){});
 })();
 </script>
