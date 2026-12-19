@@ -284,3 +284,34 @@ section.cta{padding:40px 0}
 .comp-tbl th.np,.comp-tbl td.np{background:#EAF6EF;font-weight:600;color:#0C5129}
 .comp-tbl thead th.np{background:var(--verde);color:#fff}
 .comp-tbl tr:last-child td{border-bottom:0}
+
+/* ===== Acciones Hero, Nicom Autopago y Rubros ===== */
+.hero-acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:520px){.hero-acc .btn{width:100%;white-space:normal}}
+
+.autopago-box{background:linear-gradient(135deg,#052E6B 0%,#0B1F3A 100%);color:#fff;border-radius:14px;padding:28px 20px;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(5,30,70,.18)}
+.autopago-box h2{color:#fff}
+.autopago-box p.ap-sub{color:#D7E3F7;margin-top:10px;max-width:600px}
+.autopago-g{display:grid;gap:28px;grid-template-columns:1fr;align-items:center}
+.ap-tag{display:inline-block;background:rgba(61,220,132,.16);color:#6EE7A8;border:1px solid rgba(61,220,132,.35);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:12px}
+.ap-list{list-style:none;margin:18px 0 0;display:grid;gap:10px;font-size:15px;color:#E3EBF8}
+.ap-list li{display:flex;align-items:flex-start;gap:10px;line-height:1.45}
+.ap-list svg{width:18px;height:18px;flex:none;margin-top:3px;fill:none;stroke:#3DDC84;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ap-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ap-modes{display:grid;gap:14px;grid-template-columns:1fr}
+.ap-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start}
+.ap-card-head{display:flex;align-items:center;gap:10px}
+.ap-card-head svg{width:24px;height:24px;flex:none;fill:none;stroke:#6EE7A8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ap-card h3{color:#fff;font-size:18px;line-height:1.25}
+.ap-card p{color:#C7D8F2;font-size:14px;line-height:1.45}
+.ap-card .btn{justify-self:start;margin-top:2px}
+@media(max-width:520px){.ap-acc .btn,.ap-card .btn{width:100%;white-space:normal}}
+@media(min-width:900px){.autopago-box{padding:42px 38px}.autopago-g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px}}
+
+.rubros-g{display:grid;gap:14px;grid-template-columns:1fr;margin-top:18px}
+.rubro-c{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:18px;display:grid;gap:8px;align-content:start}
+.rubro-c svg{width:28px;height:28px;fill:none;stroke:var(--azul);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rubro-c h3{font-size:16px;line-height:1.25}
+.rubro-c p{font-size:14px;color:var(--gris);line-height:1.45}
+@media(min-width:600px){.rubros-g{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.rubros-g{grid-template-columns:repeat(5,1fr)}}
