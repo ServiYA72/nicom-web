@@ -10,7 +10,11 @@
 <meta property="og:title" content="Tienda de cámaras, UPS, redes y laptops en Caracas | Nicom System">
 <meta property="og:description" content="Catálogo en línea de cámaras de seguridad, UPS, control de acceso, redes, laptops y más. Precios en dólares sin IVA. Arma tu pedido y confírmalo por WhatsApp.">
 <meta property="og:url" content="https://nicomsystem.com/tienda.html">
-<meta property="og:image" content="https://nicomsystem.com/img/logo-nicom.png">
+<meta property="og:image" content="https://nicomsystem.com/img/og-nicom.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tienda de cámaras, UPS, redes y laptops en Caracas | Nicom System">
+<meta name="twitter:description" content="Catálogo en línea de cámaras de seguridad, UPS, control de acceso, redes, laptops y más. Precios en dólares sin IVA. Arma tu pedido y confírmalo por WhatsApp.">
+<meta name="twitter:image" content="https://nicomsystem.com/img/og-nicom.png">
 <meta name="theme-color" content="#0047A8">
 <!-- LOGOS: archivos en la carpeta img/ (reemplaza el archivo para cambiar el logo) -->
 <link rel="icon" type="image/png" href="img/logo-nicom.png">
@@ -19,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500..800&family=Public+Sans:wght@400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Nicom System C.A.","url":"https://nicomsystem.com/","telephone":"+584242342204","taxID":"J-29487693-5","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
+{"@context":"https://schema.org","@type":["LocalBusiness","ComputerStore"],"name":"Nicom System C.A.","url":"https://nicomsystem.com/","image":"https://nicomsystem.com/img/og-nicom.png","telephone":"+584242342204","taxID":"J-29487693-5","areaServed":"Venezuela","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
 </script>
-<link rel="stylesheet" href="estilos.css?v=9">
+<link rel="stylesheet" href="estilos.css?v=14">
 </head>
 <body>
 <div class="franja"><div class="wrap" id="franja">Desde 2007 en Caracas · Precios en dólares, sin IVA</div></div>
@@ -59,7 +63,19 @@
     <div class="tools">
       <form class="search" id="formBuscar" role="search"><input type="search" id="q" placeholder="Cámara, UPS, router, laptop…" aria-label="Buscar productos" maxlength="60"><button class="btn btn-azul" type="submit">Buscar</button></form>
       <select id="selCat" aria-label="Más categorías"><option value="">Otras categorías…</option></select>
-      <select id="selOrden" aria-label="Ordenar productos"><option value="dest">Ordenar: Destacados</option><option value="p_asc">Menor precio</option><option value="p_desc">Mayor precio</option><option value="az">Nombre (A–Z)</option></select>
+      <select id="selOrden" aria-label="Ordenar productos"><option value="dest">Ordenar: Destacados</option><option value="bajo">Ofertas primero</option><option value="p_asc">Menor precio</option><option value="p_desc">Mayor precio</option><option value="az">Nombre (A–Z)</option></select>
+    </div>
+    <div class="filtros-rap" role="group" aria-label="Filtros rápidos">
+      <button type="button" class="chip chip-off" id="btnOferta">Bajaron de precio</button>
+      <button type="button" class="chip chip-foto" id="btnSoloFoto">Solo con foto</button>
+      <select id="selPrecio" aria-label="Filtrar por precio">
+        <option value="">Cualquier precio</option>
+        <option value="0-50">Hasta $50</option>
+        <option value="50-150">$50 a $150</option>
+        <option value="150-500">$150 a $500</option>
+        <option value="500-">Más de $500</option>
+      </select>
+      <button type="button" class="chip chip-clear" id="btnLimpiar" hidden>Limpiar filtros ×</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
     <div class="estado" id="estado" aria-live="polite"></div>
@@ -154,6 +170,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="nicom.js?v=11" defer></script>
+<script src="nicom.js?v=14" defer></script>
 </body>
 </html>

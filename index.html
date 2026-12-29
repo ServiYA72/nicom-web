@@ -10,7 +10,11 @@
 <meta property="og:title" content="Cámaras de seguridad, UPS y control de acceso en Caracas | Nicom System">
 <meta property="og:description" content="Venta e instalación de cámaras de seguridad, UPS, control de acceso biométrico, redes y punto de venta en Caracas. Compra en línea o cotiza por WhatsApp. Garantía y soporte.">
 <meta property="og:url" content="https://nicomsystem.com/">
-<meta property="og:image" content="https://nicomsystem.com/img/logo-nicom.png">
+<meta property="og:image" content="https://nicomsystem.com/img/og-nicom.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cámaras de seguridad, UPS y control de acceso en Caracas | Nicom System">
+<meta name="twitter:description" content="Venta e instalación de cámaras de seguridad, UPS, control de acceso biométrico, redes y punto de venta en Caracas. Compra en línea o cotiza por WhatsApp. Garantía y soporte.">
+<meta name="twitter:image" content="https://nicomsystem.com/img/og-nicom.png">
 <meta name="theme-color" content="#0047A8">
 <!-- LOGOS: archivos en la carpeta img/ (reemplaza el archivo para cambiar el logo) -->
 <link rel="icon" type="image/png" href="img/logo-nicom.png">
@@ -19,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500..800&family=Public+Sans:wght@400;500;600&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Nicom System C.A.","url":"https://nicomsystem.com/","telephone":"+584242342204","taxID":"J-29487693-5","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
+{"@context":"https://schema.org","@type":["LocalBusiness","ComputerStore"],"name":"Nicom System C.A.","url":"https://nicomsystem.com/","image":"https://nicomsystem.com/img/og-nicom.png","telephone":"+584242342204","taxID":"J-29487693-5","areaServed":"Venezuela","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
 </script>
-<link rel="stylesheet" href="estilos.css?v=9">
+<link rel="stylesheet" href="estilos.css?v=14">
 <script>
 /* Enlaces viejos con # (por ejemplo nicomsystem.com/#tienda) llevan a la página nueva */
 (function(){var m={'#tienda':'tienda.html','#servicios':'servicios.html','#punto-de-venta':'servicios.html#punto-de-venta','#nicom-punto':'nicom-punto.html','#proyectos':'servicios.html','#nosotros':'nosotros.html','#pagos':'nosotros.html#pagos','#contacto':'nosotros.html#contacto'};
@@ -57,7 +61,7 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
       <h1>Seguridad, energía y tecnología para que tu negocio nunca se detenga</h1>
       <p class="sub">Cámaras, control de acceso, UPS, redes y software administrativo. Instalamos y damos soporte en Caracas. Compra en línea o pide tu cotización por WhatsApp.</p>
       <form class="hs" id="formHero" role="search"><input id="qHero" type="search" placeholder="Buscar producto…" aria-label="Buscar en la tienda" maxlength="60"><button class="btn btn-verde" type="submit">Buscar</button></form>
-      <div class="sug"><span>Lo más buscado:</span><button data-q="cámara">cámaras</button><button data-q="UPS">UPS</button><button data-q="router">routers</button><button data-q="laptop">laptops</button><button data-q="impresora">impresoras</button></div>
+      <div class="sug"><span>Lo más buscado:</span><button data-q="cámara">cámaras</button><button data-q="UPS">UPS</button><button data-q="router">routers</button><button data-q="laptop">laptops</button><button data-q="impresora">impresoras</button><button data-q="lector">lectores</button></div>
       <a class="btn btn-linea" data-wa="Hola Nicom System, quiero una cotización de: ____." href="#" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Cotizar por WhatsApp</a>
     </div>
     <div class="colder">
@@ -77,7 +81,9 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
       </div>
       <div class="lista-p" id="listaP" hidden>
         <h2>Bajaron de precio</h2>
+        <p class="lista-p-sub">Precios actualizados hoy · toca cualquiera para ver detalle</p>
         <div id="listaPItems"></div>
+        <a class="btn btn-azul btn-sm lista-p-mas" href="tienda.html?ofertas=1">Ver todas las ofertas →</a>
       </div>
     </div>
   </div>
@@ -93,26 +99,85 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
   </div>
 </section>
 
-<!-- ===== ÍNDICE DE CATEGORÍAS ===== -->
-<section id="categorias">
-  <div class="wrap">
-    <div class="sec-head"><h2>Todo lo que tu negocio o tu hogar necesita</h2><p>Elige una categoría y mira lo que hay disponible hoy.</p></div>
-    <div class="indice" id="indice">
-      <button class="idx" data-cat="Cámaras y CCTV"><span><span class="nm">CCTV y seguridad</span><span class="nt">Cámaras y grabadores para vigilar con tranquilidad.</span></span><span class="ct" id="n0"></span></button>
-      <button class="idx" data-cat="Control de acceso"><span><span class="nm">Control de acceso</span><span class="nt">Biométricos y lectores para saber quién entra.</span></span><span class="ct" id="n1"></span></button>
-      <button class="idx" data-cat="UPS y energía"><span><span class="nm">UPS y energía</span><span class="nt">Respaldo para que un apagón no te pare.</span></span><span class="ct" id="n2"></span></button>
-      <button class="idx" data-cat="Redes"><span><span class="nm">Redes</span><span class="nt">Internet estable en toda tu oficina o local.</span></span><span class="ct" id="n3"></span></button>
-      <a class="idx" href="servicios.html#punto-de-venta"><span><span class="nm">Punto de venta</span><span class="nt">Cajas, máquinas fiscales y sistemas POS.</span></span><span class="ct">Ver</span></a>
-      <button class="idx" data-cat="Software y licencias"><span><span class="nm">Caja y software</span><span class="nt">Caja para tu negocio, facturación y control de inventario.</span></span><span class="ct" id="n4"></span></button>
-      <button class="idx" data-cat="Laptops"><span><span class="nm">Equipos</span><span class="nt">Laptops, PC, tablets y accesorios.</span></span><span class="ct" id="n5"></span></button>
+<!-- ===== MARCAS DISPONIBLES ===== -->
+<section class="marcas-sec" aria-label="Marcas disponibles en nuestro catálogo">
+  <div class="wrap marcas-wrap">
+    <span class="marcas-lbl">Marcas disponibles en nuestro catálogo:</span>
+    <div class="marcas-row">
+      <button type="button" class="marca-btn" data-q="HP">HP</button>
+      <button type="button" class="marca-btn" data-q="Epson">Epson</button>
+      <button type="button" class="marca-btn" data-q="Samsung">Samsung</button>
+      <button type="button" class="marca-btn" data-q="Dell">Dell</button>
+      <button type="button" class="marca-btn" data-q="Lenovo">Lenovo</button>
+      <button type="button" class="marca-btn" data-q="TP-Link">TP-Link</button>
+      <button type="button" class="marca-btn" data-q="MSI">MSI</button>
+      <button type="button" class="marca-btn" data-q="Logitech">Logitech</button>
+      <button type="button" class="marca-btn" data-q="APC">APC</button>
+      <button type="button" class="marca-btn" data-q="Forza">Forza</button>
+      <button type="button" class="marca-btn" data-q="Hikvision">Hikvision</button>
+      <button type="button" class="marca-btn" data-q="Zebra">Zebra</button>
+      <button type="button" class="marca-btn" data-q="Canon">Canon</button>
+      <button type="button" class="marca-btn" data-q="Kingston">Kingston</button>
+      <button type="button" class="marca-btn" data-q="JBL">JBL</button>
+      <button type="button" class="marca-btn" data-q="Asus">Asus</button>
     </div>
   </div>
 </section>
 
-<!-- ===== DESTACADOS (con foto) ===== -->
+<!-- ===== SOLUCIONES Y CATEGORÍAS VISUALES ===== -->
+<section id="categorias">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div class="sec-head"><h2>Todo lo que tu negocio o tu hogar necesita</h2><p>Elige una solución y revisa los equipos disponibles hoy con precio en dólares y bolívares.</p></div>
+      <div class="sec-head-acc"><a class="btn btn-verde btn-sm" href="tienda.html?ofertas=1">Ver ofertas →</a></div>
+    </div>
+    <div class="sol-grid">
+      <button type="button" class="sol-card" data-cat="Cámaras y CCTV">
+        <div class="sol-head" data-cat-foto="Cámaras y CCTV"><div class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><span class="sol-ct" id="n0"></span></div>
+        <div class="sol-b"><h3>CCTV y seguridad</h3><p>Cámaras, grabadores y kits para vigilar tu local u hogar con tranquilidad.</p><span class="sol-go">Ver cámaras →</span></div>
+      </button>
+      <button type="button" class="sol-card" data-cat="UPS y energía">
+        <div class="sol-head" data-cat-foto="UPS y energía"><div class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div><span class="sol-ct" id="n2"></span></div>
+        <div class="sol-b"><h3>UPS y energía</h3><p>Respaldo eléctrico y reguladores para que un apagón no detenga tu trabajo.</p><span class="sol-go">Ver UPS →</span></div>
+      </button>
+      <button type="button" class="sol-card" data-cat="Redes">
+        <div class="sol-head" data-cat-foto="Redes"><div class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg></div><span class="sol-ct" id="n3"></span></div>
+        <div class="sol-b"><h3>Redes y Wi-Fi</h3><p>Routers, switches, antenas y cableado para internet estable en todo tu local.</p><span class="sol-go">Ver equipos de red →</span></div>
+      </button>
+      <button type="button" class="sol-card" data-cat="Laptops">
+        <div class="sol-head" data-cat-foto="Laptops"><div class="sol-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></div><span class="sol-ct" id="n5"></span></div>
+        <div class="sol-b"><h3>Laptops, PC e impresión</h3><p>Equipos de oficina, monitores, componentes y consumibles originales.</p><span class="sol-go">Ver cómputo →</span></div>
+      </button>
+      <a class="sol-card" href="kit-caja.html">
+        <div class="sol-img sol-img-real"><img src="img/kit-completo.webp" alt="Kit Caja Nicom Punto con tablet, impresora térmica, lector y gaveta" width="720" height="1000" loading="lazy"><span class="sol-ct">4 versiones</span></div>
+        <div class="sol-b"><h3>Kit Caja llave en mano</h3><p>Tablet, impresora térmica de 80 mm, lector de barras y gaveta listos para cobrar.</p><span class="sol-go">Ver kits de caja →</span></div>
+      </a>
+      <a class="sol-card" href="nicom-punto.html">
+        <div class="sol-img sol-img-real"><img src="img/pc-caja.webp" alt="Pantalla de caja del sistema POS Nicom Punto" width="1100" height="619" loading="lazy"><span class="sol-ct sol-ct-v">15 días gratis</span></div>
+        <div class="sol-b"><h3>Nicom Punto POS</h3><p>Caja en $ y Bs. a tasa BCV, inventario, nómina, Facturación Digital y Autopago.</p><span class="sol-go">Conocer Nicom Punto →</span></div>
+      </a>
+    </div>
+    <div class="cat-rapidas" role="group" aria-label="Más categorías">
+      <button type="button" class="cat-rap-btn" data-cat="Impresoras">Impresoras y tinta <span id="n6"></span></button>
+      <button type="button" class="cat-rap-btn" data-cat="Control de acceso">Control de acceso <span id="n1"></span></button>
+      <button type="button" class="cat-rap-btn" data-cat="Monitores">Monitores</button>
+      <button type="button" class="cat-rap-btn" data-cat="Desktops">Desktops</button>
+      <button type="button" class="cat-rap-btn" data-cat="Componentes de PC">Componentes de PC</button>
+      <button type="button" class="cat-rap-btn" data-cat="Almacenamiento y memoria">Almacenamiento</button>
+      <button type="button" class="cat-rap-btn" data-cat="Muebles y oficina">Muebles y oficina</button>
+      <button type="button" class="cat-rap-btn" data-cat="Software y licencias">Software y licencias <span id="n4"></span></button>
+      <a class="cat-rap-btn cat-rap-off" href="tienda.html?ofertas=1">Bajaron de precio <span id="nOfertas"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESTACADOS (con foto y ofertas variadas) ===== -->
 <section class="banda" id="destacados">
   <div class="wrap">
-    <div class="sec-head"><h2>Productos destacados</h2><p>Precios sin IVA. El IVA va en factura aparte.</p></div>
+    <div class="sec-head-row">
+      <div class="sec-head"><h2>Productos destacados</h2><p>Precios sin IVA. El IVA va en factura aparte.</p></div>
+      <div class="sec-head-acc"><a class="btn btn-borde btn-sm" href="tienda.html?ofertas=1">Ver ofertas</a><a class="btn btn-azul btn-sm" href="tienda.html">Ver todo el catálogo →</a></div>
+    </div>
     <div class="grid" id="gridDest"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </div>
 </section>
@@ -230,6 +295,6 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="nicom.js?v=11" defer></script>
+<script src="nicom.js?v=14" defer></script>
 </body>
 </html>

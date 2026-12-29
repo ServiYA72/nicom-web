@@ -10,7 +10,11 @@
 <meta property="og:title" content="Nicom Punto: POS, facturación digital, nómina, servicios y autopago en Venezuela | Nicom System">
 <meta property="og:description" content="Caja multimoneda, Facturación Digital SENIAT, BiopagoBDV, Cashea, Notas de Entrega y Despacho, Nómina sin tocar caja, Servicios y comisiones, y Kioscos de Autopago. Desde $15 al mes.">
 <meta property="og:url" content="https://nicomsystem.com/nicom-punto.html">
-<meta property="og:image" content="https://nicomsystem.com/img/logo-nicom.png">
+<meta property="og:image" content="https://nicomsystem.com/img/og-nicom.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nicom Punto: POS, facturación digital, nómina, servicios y autopago en Venezuela | Nicom System">
+<meta name="twitter:description" content="Caja multimoneda, Facturación Digital SENIAT, BiopagoBDV, Cashea, Notas de Entrega y Despacho, Nómina sin tocar caja, Servicios y comisiones, y Kioscos de Autopago. Desde $15 al mes.">
+<meta name="twitter:image" content="https://nicomsystem.com/img/og-nicom.png">
 <meta name="theme-color" content="#0047A8">
 <!-- LOGOS: archivos en la carpeta img/ (reemplaza el archivo para cambiar el logo) -->
 <link rel="icon" type="image/png" href="img/logo-nicom.png">
@@ -20,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500..800&family=Public+Sans:wght@400;500;600&display=swap">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Nicom Punto: sistema de caja para todo tipo de negocio en Venezuela","description":"Sistema de caja para bodegas, tiendas, restaurantes, salones, clínicas o talleres: tasa BCV automática, Pago Móvil, Biopago, Cashea, inventario, notas de entrega, nómina sin tocar caja, facturación digital del SENIAT y kioscos de autopago.","thumbnailUrl":"https://nicomsystem.com/img/video-portada.webp?v=3","uploadDate":"2026-12-23","duration":"PT55S","contentUrl":"https://nicomsystem.com/video/nicom-punto.mp4?v=4"}</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Nicom System C.A.","url":"https://nicomsystem.com/","telephone":"+584242342204","taxID":"J-29487693-5","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
+{"@context":"https://schema.org","@type":["LocalBusiness","ComputerStore"],"name":"Nicom System C.A.","url":"https://nicomsystem.com/","image":"https://nicomsystem.com/img/og-nicom.png","telephone":"+584242342204","taxID":"J-29487693-5","areaServed":"Venezuela","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nicom Punto","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Sistema POS en la nube para Venezuela: caja multimoneda, Facturación Digital multi-imprenta SENIAT, impresoras fiscales homologadas, Notas de Entrega y Despacho, BiopagoBDV, Cashea, inventario, Personal y Nómina sin tocar caja, Servicios con citas y comisiones, y modo Autopago para kioscos verticales.","url":"https://nicomsystem.com/nicom-punto.html","publisher":{"@type":"Organization","name":"Nicom System C.A."},"offers":[{"@type":"Offer","name":"Plan Control (Básico)","price":"15","priceCurrency":"USD"},{"@type":"Offer","name":"Plan Pro Fiscal (Plus)","price":"25","priceCurrency":"USD"}]}
@@ -35,7 +39,7 @@
 {"@type":"Question","name":"¿Cómo funciona el Kiosco Nicom Autopago y qué necesito para instalarlo?","acceptedAnswer":{"@type":"Answer","text":"Es un kiosco táctil vertical de 27 pulgadas donde tus clientes eligen, escanean y pagan solos con Pago Móvil a tasa BCV o tarjeta vía PinPad homologado según tu banco aliado, con impresión térmica de 80 mm y Facturación Digital SENIAT. Lo entregamos llave en mano por cotización con instalación y soporte en Caracas."}},
 {"@type":"Question","name":"¿Puedo probarlo antes de pagar?","acceptedAnswer":{"@type":"Answer","text":"Sí, 15 días gratis con todo incluido y sin compromiso."}}]}
 </script>
-<link rel="stylesheet" href="estilos.css?v=10">
+<link rel="stylesheet" href="estilos.css?v=14">
 </head>
 <body>
 <div class="franja"><div class="wrap" id="franja">Desde 2007 en Caracas · Precios en dólares, sin IVA</div></div>
@@ -309,7 +313,7 @@
   <header><h2 style="font-size:20px">Tu pedido</h2><button class="x" id="cerrarCarrito" aria-label="Cerrar">×</button></header>
   <div class="items" id="items"></div>
   <div class="foot" id="footCarrito">
-    <div class="tot"><span>Total</span><span id="totUsd">$0.00</span></div>
+    <div class="tot"><span>Total ($ ref a tasa BCV)</span><span id="totUsd">$0.00</span></div>
     <div class="iva" id="totBs" style="margin-top:2px"></div>
     <div class="iva">Precios sin IVA. El IVA va en factura aparte.</div>
     <button class="btn btn-azul" id="btnPagar">Solicitar mi pedido</button>
@@ -336,13 +340,14 @@
   <div class="err" id="ePago" style="color:#B3261E"></div>
   <p style="font-weight:600;margin-top:8px">¿Cómo prefieres pagar?</p>
   <div class="metodos" id="metodos">
-    <label><input type="radio" name="metodo" value="Pago Móvil" checked>Pago Móvil</label>
-    <label><input type="radio" name="metodo" value="Transferencia">Transferencia nacional</label>
+    <label><input type="radio" name="metodo" value="Pago Móvil" checked>Pago Móvil (Bs.)</label>
+    <label><input type="radio" name="metodo" value="Transferencia">Transferencia nacional (Bs.)</label>
     <label><input type="radio" name="metodo" value="Zelle">Zelle</label>
     <label><input type="radio" name="metodo" value="Binance / USDT">Binance P2P / USDT</label>
     <label><input type="radio" name="metodo" value="Efectivo">Efectivo</label>
   </div>
-  <p class="iva"><strong>No pagas ahora.</strong> Te respondemos por WhatsApp con la disponibilidad, el tiempo de entrega y el monto exacto en Bs. a la tasa BCV del día. Solo pagas cuando tú lo confirmes.</p>
+  <div id="resPago2" aria-live="polite" style="margin-top:12px;padding:12px 14px;border:1px solid #B9CCE8;background:#F1F6FD;border-radius:8px;font-size:14px;line-height:1.5"></div>
+  <p class="iva"><strong>No pagas ahora.</strong> Te confirmamos por WhatsApp la disponibilidad, la entrega y los datos de pago. El monto en Bs. se calcula con el precio referencial y la tasa BCV del día de tu pago; si la tasa cambia, te avisamos el monto actualizado antes de que pagues. Solo pagas cuando tú lo confirmes.</p>
   <button class="btn btn-verde" id="btnEnviar" style="width:100%;margin-top:14px;white-space:normal"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Enviar solicitud por WhatsApp</button>
 </div></dialog>
 
@@ -351,6 +356,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="nicom.js?v=11" defer></script>
+<script src="nicom.js?v=14" defer></script>
 </body>
 </html>
