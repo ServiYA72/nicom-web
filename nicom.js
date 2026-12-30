@@ -136,7 +136,7 @@ function textoBs(n,modo,r){
 function pintarBs(){
   if(!T.bcv&&!T.fail)return;
   if(T.bcv){
-    var fr=$('#franja'),pref=VEND.nombre?'Te atiende '+VEND.nombre+' · ':'',ft=pref+'Desde 2007 en Caracas · Tasa BCV hoy: '+bs(T.bcv)+' · Precios en dólares, sin IVA';
+    var fr=$('#franja'),pref=VEND.nombre?'Te atiende '+VEND.nombre+' · ':'',ft=pref+'Desde 2007 · Envíos a toda Venezuela · Tasa BCV hoy: '+bs(T.bcv)+' · Precios en dólares, sin IVA';
     if(fr&&fr.textContent!==ft)fr.textContent=ft;
   }
   var k=T.fecha+'|'+T.bcv+'|'+T.fail;
@@ -267,7 +267,8 @@ function cargarDestacados(vitIds){
 }
 
 /* ===== Tienda ===== */
-var S={cat:'',marca:'',q:'',orden:'dest',oferta:false,soloFoto:false,precio:'',off:0,total:null,busy:false,rpcFiltered:null,reqSeq:0};
+var CAT_FIJA=($('#gridTienda')&&$('#gridTienda').getAttribute('data-cat-fija'))||'';
+var S={cat:CAT_FIJA||'',marca:'',q:'',orden:'dest',oferta:false,soloFoto:false,precio:'',off:0,total:null,busy:false,rpcFiltered:null,reqSeq:0};
 var ETIQ_PRECIO={'0-50':'Hasta $50','50-150':'$50 a $150','150-500':'$150 a $500','500-':'Más de $500'};
 var ORDEN_TIENDA={dest:'tiene_fotos.desc,bajo_de_precio.desc,nombre.asc',bajo:'bajo_de_precio.desc,tiene_fotos.desc,nombre.asc',p_asc:'precio_efectivo_usd.asc,nombre.asc',p_desc:'precio_efectivo_usd.desc,nombre.asc',az:'nombre.asc'};
 function coincideMarca(p,m){
@@ -322,7 +323,7 @@ function sincronizarUrl(){
   if(!$('#gridTienda'))return;
   try{
     var p=new URLSearchParams();
-    if(S.cat)p.set('cat',S.cat);
+    if(S.cat&&S.cat!==CAT_FIJA)p.set('cat',S.cat);
     if(S.marca)p.set('marca',S.marca);
     if(S.q)p.set('q',S.q);
     if(S.oferta)p.set('ofertas','1');
@@ -338,7 +339,7 @@ function sincronizarUrl(){
 function pintarFiltrosActivos(){
   var box=$('#filtrosActivos');if(!box)return;
   var pills=[];
-  if(S.cat)pills.push({k:'cat',lbl:'Categoría: '+S.cat});
+  if(S.cat&&S.cat!==CAT_FIJA)pills.push({k:'cat',lbl:'Categoría: '+S.cat});
   if(S.marca)pills.push({k:'marca',lbl:'Marca: '+S.marca});
   if(S.q)pills.push({k:'q',lbl:'Búsqueda: "'+S.q+'"'});
   if(S.precio)pills.push({k:'precio',lbl:'Precio: '+(ETIQ_PRECIO[S.precio]||S.precio)});
@@ -355,7 +356,7 @@ function actualizarUI(){
   if(sm)sm.value=S.marca||'';
   if(sp)sp.value=S.precio||'';
   if(so)so.value=S.orden||'dest';
-  var activo=!!(S.cat||S.marca||S.q||S.oferta||S.soloFoto||S.precio||(S.orden&&S.orden!=='dest'));
+  var activo=!!((S.cat&&S.cat!==CAT_FIJA)||S.marca||S.q||S.oferta||S.soloFoto||S.precio||(S.orden&&S.orden!=='dest'));
   if(bl)bl.hidden=!activo;
   pintarFiltrosActivos();
 }
@@ -510,7 +511,7 @@ if($('#gridTienda')){
   if($('#btnSoloFoto'))$('#btnSoloFoto').onclick=function(){S.soloFoto=!S.soloFoto;cargarTienda(true)};
   if($('#selPrecio'))$('#selPrecio').onchange=function(){S.precio=this.value||'';cargarTienda(true)};
   if($('#btnLimpiar'))$('#btnLimpiar').onclick=function(){
-    S.cat='';S.marca='';S.q='';S.orden='dest';S.oferta=false;S.soloFoto=false;S.precio='';
+    S.cat=CAT_FIJA||'';S.marca='';S.q='';S.orden='dest';S.oferta=false;S.soloFoto=false;S.precio='';
     $('#q').value='';if($('#selCat'))$('#selCat').value='';pintarChips();cargarTienda(true);
   };
   $('#formBuscar').onsubmit=function(e){e.preventDefault();cerrarTodosAc();buscar($('#q').value)};
@@ -560,7 +561,7 @@ function cargarVendedor(){
     VEND.codigo=vc;VEND.nombre=String(v.nombre||'').trim();
     aplicarWaBotones();
     var fr=$('#franja');
-    if(fr&&!T.bcv&&VEND.nombre)fr.textContent='Te atiende '+VEND.nombre+' · Desde 2007 en Caracas · Precios en dólares, sin IVA';
+    if(fr&&!T.bcv&&VEND.nombre)fr.textContent='Te atiende '+VEND.nombre+' · Desde 2007 · Envíos a toda Venezuela · Precios en dólares, sin IVA';
     else pintarBs();
   }).catch(function(){});
 }
@@ -764,7 +765,7 @@ function abrirProducto(id){
     var pares=paresEspec(q.especificaciones),sp='';
     if(pares.length)sp='<h3 class="spec-t">Características</h3><div class="spec">'+pares.map(function(x){return'<div><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>'}).join('')+'</div>';
     var st=Number(q.stock||0),sin=!(st>0),pb=pctBajo(q);
-    var stBadge=sin?'<span class="stock-pill stock-out">Agotado</span>':(st===1?'<span class="stock-pill stock-low">Última unidad</span>':(st<=3?'<span class="stock-pill stock-low">Últimas '+st+' unidades</span>':'<span class="stock-pill stock-ok">Disponible · entrega en Caracas</span>'));
+    var stBadge=sin?'<span class="stock-pill stock-out">Agotado</span>':(st===1?'<span class="stock-pill stock-low">Última unidad</span>':(st<=3?'<span class="stock-pill stock-low">Últimas '+st+' unidades</span>':'<span class="stock-pill stock-ok">Disponible · envío a toda Venezuela y delivery en Caracas</span>'));
     var enCart=C.filter(function(x){return x.id===q.id})[0];
     var addTxt=enCart?'✓ En tu pedido ('+enCart.qty+') · Agregar otra':'Agregar al pedido';
     var anterior=(q.bajo_de_precio&&q.precio_anterior_usd&&Number(q.precio_anterior_usd)>Number(q.precio_efectivo_usd))?'<span data-modo="ant" data-bs="'+Number(q.precio_anterior_usd)+'"></span>':'';
@@ -1090,6 +1091,7 @@ cargarConteos();cargarFotosCategorias();
 if($('#gridTienda')){
   var qs0=new URLSearchParams(location.search),c0=qs0.get('cat'),m0=qs0.get('marca'),q0=qs0.get('q'),of0=qs0.get('ofertas'),ft0=qs0.get('fotos'),pr0=qs0.get('precio'),or0=qs0.get('orden');
   if(c0)S.cat=c0.slice(0,60);
+  else if(CAT_FIJA)S.cat=CAT_FIJA;
   if(m0)S.marca=m0.slice(0,40).trim();
   if(q0){S.q=q0.slice(0,60).trim();$('#q').value=S.q}
   if(of0==='1'||of0==='true')S.oferta=true;
