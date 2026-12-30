@@ -102,7 +102,9 @@ function copiarFallback(txt){
 }
 
 /* ===== WhatsApp en todos los botones con data-wa ===== */
-$$('[data-wa]').forEach(function(a){a.href=waUrl(a.getAttribute('data-wa'));a.target='_blank'});
+var VEND={codigo:null,nombre:''};
+function aplicarWaBotones(){$$('[data-wa]').forEach(function(a){a.href=waUrl(a.getAttribute('data-wa'));a.target='_blank'})}
+aplicarWaBotones();
 
 /* ===== Menú móvil ===== */
 $('#burger').onclick=function(){var m=$('#mmenu'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o)};
@@ -134,7 +136,7 @@ function textoBs(n,modo,r){
 function pintarBs(){
   if(!T.bcv&&!T.fail)return;
   if(T.bcv){
-    var fr=$('#franja'),ft='Desde 2007 en Caracas · Tasa BCV hoy: '+bs(T.bcv)+' · Precios en dólares, sin IVA';
+    var fr=$('#franja'),pref=VEND.nombre?'Te atiende '+VEND.nombre+' · ':'',ft=pref+'Desde 2007 en Caracas · Tasa BCV hoy: '+bs(T.bcv)+' · Precios en dólares, sin IVA';
     if(fr&&fr.textContent!==ft)fr.textContent=ft;
   }
   var k=T.fecha+'|'+T.bcv+'|'+T.fail;
@@ -383,6 +385,7 @@ function pintarResultados(d,reset,more){
   var total=S.total!=null?S.total:S.off;
   $('#estado').textContent=textoEstado(total);
   $('#btnMas').hidden=!more;
+  if(reset&&S.q)registrarBusqueda(S.q,total);
 }
 function rpcBuscar(q,cat,soloFoto,limite,desde){
   return fetch(CFG.url+'/rest/v1/rpc/catalogo_buscar',{
@@ -521,11 +524,66 @@ function cargarCategorias(){
   }).catch(function(){});
 }
 
+/* ===== Inteligencia de ventas: registro de búsquedas, vendedor y testimonios reales ===== */
+var busqTimer=null,busqEnv={};
+function registrarBusqueda(texto,total){
+  var t=String(texto||'').trim();
+  if(t.length<3)return;
+  var resN=Math.max(0,parseInt(total,10)||0);
+  var k=normTxt(t)+'|'+(resN>0?1:0);
+  if(busqEnv[k])return;
+  clearTimeout(busqTimer);
+  busqTimer=setTimeout(function(){
+    if(busqEnv[k])return;
+    busqEnv[k]=true;
+    try{
+      fetch(CFG.url+'/rest/v1/rpc/catalogo_registrar_busqueda',{
+        method:'POST',
+        keepalive:true,
+        headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'},
+        body:JSON.stringify({p_slug:CFG.slug,p_texto:t.slice(0,120),p_resultados:resN})
+      }).catch(function(){});
+    }catch(_){}
+  },1800);
+}
+function cargarVendedor(){
+  var vc=vendedor();if(!vc)return;
+  fetch(CFG.url+'/rest/v1/rpc/vendedor_publico',{
+    method:'POST',
+    headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'},
+    body:JSON.stringify({p_slug:CFG.slug,p_codigo:vc})
+  }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(data){
+    var v=Array.isArray(data)?data[0]:data;
+    if(!v||!v.whatsapp)return;
+    var wa=String(v.whatsapp).replace(/\D/g,'');
+    if(wa.length>=10)CFG.wa=wa;
+    VEND.codigo=vc;VEND.nombre=String(v.nombre||'').trim();
+    aplicarWaBotones();
+    var fr=$('#franja');
+    if(fr&&!T.bcv&&VEND.nombre)fr.textContent='Te atiende '+VEND.nombre+' · Desde 2007 en Caracas · Precios en dólares, sin IVA';
+    else pintarBs();
+  }).catch(function(){});
+}
+function cargarTestimonios(){
+  var sec=$('#secTestimonios'),grid=$('#gridTestimonios');
+  if(!sec||!grid)return;
+  api('vista_catalogo_testimonios?select=*&tenant_slug=eq.'+CFG.slug+'&limit=6')
+  .then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(rows){
+    if(!Array.isArray(rows)||!rows.length)return;
+    grid.innerHTML=rows.map(function(t){
+      return '<article class="test-card"><p class="test-txt">“'+esc(String(t.texto||''))+'”</p><div class="test-aut">— '+esc(String(t.nombre_cliente||'Cliente'))+(t.producto_nombre?' · <span>'+esc(limpio(t.producto_nombre))+'</span>':'')+'</div></article>';
+    }).join('');
+    sec.hidden=false;
+  }).catch(function(){});
+}
+
 /* ===== Autocompletar en vivo (portada y tienda) ===== */
 var AC_CACHE={},acTimers={};
 function cerrarTodosAc(){$$('.ac-box').forEach(function(b){b.hidden=true;b.innerHTML=''})}
 function pintarAc(box,rows,total,txt,irDirecto){
   if(!rows.length){
+    registrarBusqueda(txt,0);
     box.innerHTML='<div class="ac-msg">Sin resultados para "'+esc(txt)+'".</div>'
       +'<button type="button" class="ac-foot" data-ac-wa="'+esc(txt)+'">Preguntar por WhatsApp →</button>';
     box.hidden=false;return;
@@ -597,6 +655,41 @@ function initAutocompletar(inpSel,boxSel,irDirecto){
 
 /* ===== Clics: categoría, marca, filtro activo, sugerencia, abrir detalle, agregar ===== */
 document.addEventListener('click',function(e){
+  var wr=e.target.closest('[data-wa-rapido]');if(wr){
+    var wid=wr.getAttribute('data-wa-rapido'),wp=P[wid];
+    if(wp){
+      var sv=null;try{sv=JSON.parse(localStorage.getItem('nicom_cliente')||'null')}catch(_){}
+      try{
+        fetch(CFG.url+'/functions/v1/registrar-lead-catalogo',{
+          method:'POST',
+          keepalive:true,
+          headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},
+          body:JSON.stringify({tenant_slug:CFG.slug,items:[{producto_id:wp.id,nombre:wp.nombre,cantidad:1,precio_efectivo_usd:Number(wp.precio_efectivo_usd||0)}],total_usd:Number(wp.precio_efectivo_usd||0),mensaje:wp._waMsg||'',origen:'web-rapido',cliente_nombre:(sv&&sv.nom)||null,cliente_telefono:(sv&&sv.tel)||null,vendedor_codigo:vendedor()})
+        }).catch(function(){});
+      }catch(_){}
+    }
+    return;
+  }
+  var rs=e.target.closest('[data-restock-id]');if(rs){
+    var rid=rs.getAttribute('data-restock-id'),rp=P[rid],inp=$('#restockTel'),msgEl=$('#restockMsg');
+    if(!rp||!inp||!msgEl)return;
+    var tel=inp.value.trim();
+    if(tel.replace(/\D/g,'').length<7){msgEl.className='restock-msg err';msgEl.textContent='Escribe un número de WhatsApp válido.';inp.focus();return}
+    rs.disabled=true;inp.disabled=true;msgEl.className='restock-msg';msgEl.textContent='Guardando…';
+    fetch(CFG.url+'/functions/v1/registrar-aviso-restock',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},
+      body:JSON.stringify({tenant_slug:CFG.slug,producto_id:rid,producto_nombre:rp.nombre,cliente_telefono:tel})
+    }).then(function(r){return r.json()}).then(function(data){
+      if(!data||data.ok!==true)throw new Error((data&&data.error)||'Error');
+      var bx=$('#restockBox');
+      if(bx)bx.innerHTML='<div class="restock-msg ok">Listo, te avisaremos por WhatsApp cuando vuelva a haber stock.</div>';
+    }).catch(function(){
+      msgEl.className='restock-msg err';msgEl.textContent='No se pudo guardar en este momento. Intenta de nuevo o escríbenos por WhatsApp.';
+      rs.disabled=false;inp.disabled=false;
+    });
+    return;
+  }
   var vp=e.target.closest('[data-ver-pedido]');if(vp){$('#toast').classList.remove('on');abrirC(true);return}
   var rm=e.target.closest('[data-rm-filtro]');if(rm){
     var k=rm.getAttribute('data-rm-filtro');
@@ -678,17 +771,23 @@ function abrirProducto(id){
     var nomLimpio=limpio(q.nombre);
     var rUsd=T.bcv?refDe(q.precio_efectivo_usd):Number(q.precio_efectivo_usd);
     var waMsg='Hola Nicom System, quiero pedir este producto:\n• '+nomLimpio.slice(0,120)+(q.sku?'\n• Ref: '+q.sku:'')+'\n• Precio: '+usd(rUsd)+(T.bcv?' (≈ '+bs(bsRef(rUsd))+' a tasa BCV '+bs(T.bcv)+')':'')+' + IVA\n¿Está disponible?';
+    q._waMsg=waMsg;
+    var savedTel='';try{var sc=JSON.parse(localStorage.getItem('nicom_cliente')||'null');savedTel=sc&&sc.tel?String(sc.tel):''}catch(_){}
     var badge=pb>=2?'<span class="tag-inline">Bajó −'+pb+'%</span>':(q.bajo_de_precio?'<span class="tag-inline">Bajó de precio</span>':'');
     var acciones=sin
       ?'<a class="btn btn-verde" target="_blank" rel="noopener" href="'+esc(waUrl('Hola Nicom System, quiero consultar disponibilidad de: '+nomLimpio.slice(0,120)))+'"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Consultar disponibilidad</a>'
       :'<button class="btn btn-azul" data-add="'+esc(q.id)+'" data-cerrar>'+addTxt+'</button>'
-       +'<a class="btn btn-verde" target="_blank" rel="noopener" href="'+esc(waUrl(waMsg))+'"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Pedir solo este por WhatsApp</a>';
+       +'<a class="btn btn-verde" target="_blank" rel="noopener" data-wa-rapido="'+esc(q.id)+'" href="'+esc(waUrl(waMsg))+'"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Pedir solo este por WhatsApp</a>';
+    var restockBox=sin
+      ?'<div class="restock-box" id="restockBox"><div class="restock-tit">Avísame por WhatsApp cuando llegue</div><div class="restock-f"><input type="tel" id="restockTel" inputmode="tel" maxlength="20" placeholder="Ej: 0424 234 2204" value="'+esc(savedTel)+'"><button type="button" class="btn btn-azul btn-sm" data-restock-id="'+esc(q.id)+'">Avísame</button></div><div class="restock-msg" id="restockMsg"></div></div>'
+      :'';
     b.innerHTML='<button class="x" data-close aria-label="Cerrar">×</button><h2>'+esc(nomLimpio)+'</h2>'
      +'<div class="big'+(fotos[0]?'':' big-ph')+'" id="big">'+(fotos[0]?'<img id="bigImg" src="'+esc(fotos[0])+'" alt="'+esc(nomLimpio)+'" referrerpolicy="no-referrer">':fichaPh(q))+'</div>'
      +(fotos.length>1?'<div class="gal">'+fotos.map(function(f){return'<img src="'+esc(f)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-foto="'+esc(f)+'" onerror="this.remove()">'}).join('')+'</div>':'')
      +stBadge
      +'<div class="price" style="margin-top:10px"><span data-modo="ref" data-bs="'+Number(q.precio_efectivo_usd)+'"></span>'+anterior+badge+'</div><div class="iva">+ IVA · $ ref a tasa BCV'+(q.sku?' · Ref: '+esc(q.sku):'')+'</div><div class="iva" data-modo="full" data-bs="'+Number(q.precio_efectivo_usd)+'"></div>'
      +'<div class="prod-acc">'+acciones+'<button type="button" class="btn btn-borde btn-copiar" data-copiar-prod="'+esc(q.id)+'">Copiar enlace para compartir</button></div>'
+     +restockBox
      +'<div class="prod-trust">Garantía en todos los equipos · Delivery en Caracas y envíos nacionales · Confirmas disponibilidad antes de pagar.</div>'
      +(q.descripcion?'<div class="desc">'+esc(String(q.descripcion).slice(0,900))+'</div>':'')+sp
      +'<div class="rel-box" id="prodRel" hidden></div>';
@@ -982,6 +1081,8 @@ function cargarFotosCategorias(){
 
 /* ===== Arranque ===== */
 pintarC();
+cargarVendedor();
+cargarTestimonios();
 initAutocompletar('#qHero','#acHero',true);
 initAutocompletar('#q','#acTienda',false);
 if($('#vit')){cargarVitrina().then(function(ids){cargarDestacados(ids)});cargarBajaron()}else{cargarDestacados([])}

@@ -444,3 +444,19 @@ section.cta{padding:40px 0}
 .rel-nom{font-size:12.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rel-pr{font-family:Archivo,"Public Sans",sans-serif;font-weight:800;font-size:15px;color:var(--azul-o);margin-top:auto}
 @media(min-width:520px){.rel-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ===== Paso 2 Inteligencia: aviso restock, vendedor y testimonios reales ===== */
+.restock-box{margin-top:12px;padding:12px 14px;background:#F6F9FD;border:1px solid #C8D9F0;border-radius:8px}
+.restock-tit{font-size:13.5px;font-weight:700;color:var(--tinta);margin-bottom:8px}
+.restock-f{display:flex;gap:8px;flex-wrap:wrap}
+.restock-f input{flex:1;min-width:170px;min-height:40px;border:1px solid #AEB8C6;border-radius:6px;padding:0 12px;font:inherit;font-size:14px;background:#fff;color:var(--tinta)}
+.restock-msg{font-size:12.5px;margin-top:6px;color:var(--gris)}
+.restock-msg.ok{color:#0F6B36;font-weight:600}
+.restock-msg.err{color:#B3261E;font-weight:600}
+.test-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.test-card{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.test-txt{font-size:15px;line-height:1.55;color:var(--tinta)}
+.test-aut{font-size:13px;font-weight:600;color:var(--gris);margin-top:auto}
+.test-aut span{color:var(--azul);font-weight:500}
+@media(min-width:640px){.test-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.test-grid{grid-template-columns:repeat(3,1fr)}}

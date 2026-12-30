@@ -25,7 +25,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["LocalBusiness","ComputerStore"],"name":"Nicom System C.A.","url":"https://nicomsystem.com/","image":"https://nicomsystem.com/img/og-nicom.png","telephone":"+584242342204","taxID":"J-29487693-5","areaServed":"Venezuela","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
 </script>
-<link rel="stylesheet" href="estilos.css?v=15">
+<link rel="stylesheet" href="estilos.css?v=16">
 <script>
 /* Enlaces viejos con # (por ejemplo nicomsystem.com/#tienda) llevan a la página nueva */
 (function(){var m={'#tienda':'tienda.html','#servicios':'servicios.html','#punto-de-venta':'servicios.html#punto-de-venta','#nicom-punto':'nicom-punto.html','#proyectos':'servicios.html','#nosotros':'nosotros.html','#pagos':'nosotros.html#pagos','#contacto':'nosotros.html#contacto'};
@@ -218,6 +218,14 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
 </section>
 
 
+<!-- ===== TESTIMONIOS REALES (se muestra automáticamente cuando existan en NICOM ML) ===== -->
+<section class="banda" id="secTestimonios" hidden>
+  <div class="wrap">
+    <div class="sec-head"><h2>Lo que dicen nuestros clientes</h2><p>Experiencias reales de empresas y compradores en Venezuela.</p></div>
+    <div class="test-grid" id="gridTestimonios"></div>
+  </div>
+</section>
+
 <!-- ===== PAGOS Y CONTACTO ===== -->
 <section class="azul cta">
   <div class="wrap dos">
@@ -298,6 +306,6 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="nicom.js?v=15" defer></script>
+<script src="nicom.js?v=16" defer></script>
 </body>
 </html>
