@@ -25,7 +25,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["LocalBusiness","ComputerStore"],"name":"Nicom System C.A.","url":"https://nicomsystem.com/","image":"https://nicomsystem.com/img/og-nicom.png","telephone":"+584242342204","taxID":"J-29487693-5","areaServed":"Venezuela","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
 </script>
-<link rel="stylesheet" href="estilos.css?v=14">
+<link rel="stylesheet" href="estilos.css?v=15">
 </head>
 <body>
 <div class="franja"><div class="wrap" id="franja">Desde 2007 en Caracas · Precios en dólares, sin IVA</div></div>
@@ -61,13 +61,45 @@
 <section id="tienda">
   <div class="wrap">
     <div class="tools">
-      <form class="search" id="formBuscar" role="search"><input type="search" id="q" placeholder="Cámara, UPS, router, laptop…" aria-label="Buscar productos" maxlength="60"><button class="btn btn-azul" type="submit">Buscar</button></form>
+      <div class="ac-wrap ac-wrap-t">
+        <form class="search" id="formBuscar" role="search"><input type="search" id="q" placeholder="Cámara, UPS, router, laptop, marca o código…" aria-label="Buscar productos" autocomplete="off" maxlength="60"><button class="btn btn-azul" type="submit">Buscar</button></form>
+        <div class="ac-box" id="acTienda" role="listbox" aria-label="Resultados sugeridos" hidden></div>
+      </div>
       <select id="selCat" aria-label="Más categorías"><option value="">Otras categorías…</option></select>
       <select id="selOrden" aria-label="Ordenar productos"><option value="dest">Ordenar: Destacados</option><option value="bajo">Ofertas primero</option><option value="p_asc">Menor precio</option><option value="p_desc">Mayor precio</option><option value="az">Nombre (A–Z)</option></select>
     </div>
     <div class="filtros-rap" role="group" aria-label="Filtros rápidos">
       <button type="button" class="chip chip-off" id="btnOferta">Bajaron de precio</button>
       <button type="button" class="chip chip-foto" id="btnSoloFoto">Solo con foto</button>
+      <select id="selMarca" aria-label="Filtrar por marca">
+        <option value="">Todas las marcas</option>
+        <option value="APC">APC</option>
+        <option value="Acer">Acer</option>
+        <option value="Asus">Asus</option>
+        <option value="Canon">Canon</option>
+        <option value="Crucial">Crucial</option>
+        <option value="Dahua">Dahua</option>
+        <option value="Dell">Dell</option>
+        <option value="Epson">Epson</option>
+        <option value="Forza">Forza</option>
+        <option value="Hikvision">Hikvision</option>
+        <option value="HP">HP</option>
+        <option value="JBL">JBL</option>
+        <option value="Kingston">Kingston</option>
+        <option value="Lenovo">Lenovo</option>
+        <option value="LG">LG</option>
+        <option value="Logitech">Logitech</option>
+        <option value="Mercusys">Mercusys</option>
+        <option value="MikroTik">MikroTik</option>
+        <option value="MSI">MSI</option>
+        <option value="Samsung">Samsung</option>
+        <option value="TP-Link">TP-Link</option>
+        <option value="Ubiquiti">Ubiquiti</option>
+        <option value="Western Digital">Western Digital</option>
+        <option value="Xiaomi">Xiaomi</option>
+        <option value="Zebra">Zebra</option>
+        <option value="ZKTeco">ZKTeco</option>
+      </select>
       <select id="selPrecio" aria-label="Filtrar por precio">
         <option value="">Cualquier precio</option>
         <option value="0-50">Hasta $50</option>
@@ -78,6 +110,7 @@
       <button type="button" class="chip chip-clear" id="btnLimpiar" hidden>Limpiar filtros ×</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+    <div class="filtros-act" id="filtrosActivos" hidden></div>
     <div class="estado" id="estado" aria-live="polite"></div>
     <div class="grid" id="gridTienda"></div>
     <div class="mas"><button class="btn btn-borde" id="btnMas" hidden>Ver más productos</button></div>
@@ -170,6 +203,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="nicom.js?v=14" defer></script>
+<script src="nicom.js?v=15" defer></script>
 </body>
 </html>

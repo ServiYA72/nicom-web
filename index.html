@@ -25,7 +25,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["LocalBusiness","ComputerStore"],"name":"Nicom System C.A.","url":"https://nicomsystem.com/","image":"https://nicomsystem.com/img/og-nicom.png","telephone":"+584242342204","taxID":"J-29487693-5","areaServed":"Venezuela","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Av. Anauco, San Bernardino, Edf. La Floridiana","addressLocality":"Caracas","addressRegion":"Distrito Capital","postalCode":"1011","addressCountry":"VE"}}
 </script>
-<link rel="stylesheet" href="estilos.css?v=14">
+<link rel="stylesheet" href="estilos.css?v=15">
 <script>
 /* Enlaces viejos con # (por ejemplo nicomsystem.com/#tienda) llevan a la página nueva */
 (function(){var m={'#tienda':'tienda.html','#servicios':'servicios.html','#punto-de-venta':'servicios.html#punto-de-venta','#nicom-punto':'nicom-punto.html','#proyectos':'servicios.html','#nosotros':'nosotros.html','#pagos':'nosotros.html#pagos','#contacto':'nosotros.html#contacto'};
@@ -60,7 +60,10 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
     <div>
       <h1>Seguridad, energía y tecnología para que tu negocio nunca se detenga</h1>
       <p class="sub">Cámaras, control de acceso, UPS, redes y software administrativo. Instalamos y damos soporte en Caracas. Compra en línea o pide tu cotización por WhatsApp.</p>
-      <form class="hs" id="formHero" role="search"><input id="qHero" type="search" placeholder="Buscar producto…" aria-label="Buscar en la tienda" maxlength="60"><button class="btn btn-verde" type="submit">Buscar</button></form>
+      <div class="ac-wrap">
+        <form class="hs" id="formHero" role="search"><input id="qHero" type="search" placeholder="Buscar producto, marca o código…" aria-label="Buscar en la tienda" autocomplete="off" maxlength="60"><button class="btn btn-verde" type="submit">Buscar</button></form>
+        <div class="ac-box" id="acHero" role="listbox" aria-label="Resultados sugeridos" hidden></div>
+      </div>
       <div class="sug"><span>Lo más buscado:</span><button data-q="cámara">cámaras</button><button data-q="UPS">UPS</button><button data-q="router">routers</button><button data-q="laptop">laptops</button><button data-q="impresora">impresoras</button><button data-q="lector">lectores</button></div>
       <a class="btn btn-linea" data-wa="Hola Nicom System, quiero una cotización de: ____." href="#" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><use href="#iwa"/></svg>Cotizar por WhatsApp</a>
     </div>
@@ -104,22 +107,22 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
   <div class="wrap marcas-wrap">
     <span class="marcas-lbl">Marcas disponibles en nuestro catálogo:</span>
     <div class="marcas-row">
-      <button type="button" class="marca-btn" data-q="HP">HP</button>
-      <button type="button" class="marca-btn" data-q="Epson">Epson</button>
-      <button type="button" class="marca-btn" data-q="Samsung">Samsung</button>
-      <button type="button" class="marca-btn" data-q="Dell">Dell</button>
-      <button type="button" class="marca-btn" data-q="Lenovo">Lenovo</button>
-      <button type="button" class="marca-btn" data-q="TP-Link">TP-Link</button>
-      <button type="button" class="marca-btn" data-q="MSI">MSI</button>
-      <button type="button" class="marca-btn" data-q="Logitech">Logitech</button>
-      <button type="button" class="marca-btn" data-q="APC">APC</button>
-      <button type="button" class="marca-btn" data-q="Forza">Forza</button>
-      <button type="button" class="marca-btn" data-q="Hikvision">Hikvision</button>
-      <button type="button" class="marca-btn" data-q="Zebra">Zebra</button>
-      <button type="button" class="marca-btn" data-q="Canon">Canon</button>
-      <button type="button" class="marca-btn" data-q="Kingston">Kingston</button>
-      <button type="button" class="marca-btn" data-q="JBL">JBL</button>
-      <button type="button" class="marca-btn" data-q="Asus">Asus</button>
+      <button type="button" class="marca-btn" data-marca="HP">HP</button>
+      <button type="button" class="marca-btn" data-marca="Epson">Epson</button>
+      <button type="button" class="marca-btn" data-marca="Samsung">Samsung</button>
+      <button type="button" class="marca-btn" data-marca="Dell">Dell</button>
+      <button type="button" class="marca-btn" data-marca="Lenovo">Lenovo</button>
+      <button type="button" class="marca-btn" data-marca="TP-Link">TP-Link</button>
+      <button type="button" class="marca-btn" data-marca="MSI">MSI</button>
+      <button type="button" class="marca-btn" data-marca="Logitech">Logitech</button>
+      <button type="button" class="marca-btn" data-marca="APC">APC</button>
+      <button type="button" class="marca-btn" data-marca="Forza">Forza</button>
+      <button type="button" class="marca-btn" data-marca="Hikvision">Hikvision</button>
+      <button type="button" class="marca-btn" data-marca="Zebra">Zebra</button>
+      <button type="button" class="marca-btn" data-marca="Canon">Canon</button>
+      <button type="button" class="marca-btn" data-marca="Kingston">Kingston</button>
+      <button type="button" class="marca-btn" data-marca="JBL">JBL</button>
+      <button type="button" class="marca-btn" data-marca="Asus">Asus</button>
     </div>
   </div>
 </section>
@@ -295,6 +298,6 @@ var t=m[location.hash];if(!t)return;var p=t.split('#');location.replace(p[0]+loc
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="nicom.js?v=14" defer></script>
+<script src="nicom.js?v=15" defer></script>
 </body>
 </html>
